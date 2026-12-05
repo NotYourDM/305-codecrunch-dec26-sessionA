@@ -152,9 +152,7 @@ Check everything off before the deadline:
 - Shields.io (README badges) — https://shields.io
 
 **Pitch & Submission**
-- Google Slides — https://docs.google.com/presentation/
-- Canva Pitch Templates — https://www.canva.com/presentations/templates/pitch-deck/
-- Devpost — https://devpost.com/
+- Google Slides — [[https://docs.google.com/presentation/](https://docs.google.com/presentation/d/1KWt-1k0xNHUt-_SNT4_2u8cMcmVvEH9VQpmqebWfPAI/edit?usp=sharing)]
 
 **Free builder tools**
 - Google Cloud Free Tier — https://cloud.google.com/free
