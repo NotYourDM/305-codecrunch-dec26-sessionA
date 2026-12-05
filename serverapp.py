@@ -5,6 +5,7 @@ import os
 import re
 import uuid
 from flask import Flask, request, redirect, render_template_string, url_for, session
+import gemma.gemma as gemma
 
 app = Flask(__name__)
 app.secret_key = "change-this-to-a-random-secret-key"
@@ -936,6 +937,16 @@ def create_thread():
     content = request.form.get("content", "").strip()
     thread_id = next_thread_id
 
+    if moderate_message(f"{title} {content}", username):
+        session["status_msg"] = "Your post was flagged for offensive content."
+        return redirect(url_for("home"))
+
+    text = request.form.get("text", "").strip()
+
+    if moderate_message(text, username):
+        session["status_msg"] = "Your post was flagged for offensive content."
+        return redirect(url_for("view_thread", thread_id=thread_id))
+
     threads[thread_id] = {
         "id": thread_id,
         "title": title,
@@ -1149,6 +1160,40 @@ def mod_delete_comment(thread_id, comment_idx):
             comments.pop(comment_idx)
             save_data()
     return redirect(url_for("view_thread", thread_id=thread_id))
+
+
+def moderate_message(message, username, duration_key="24h"):
+    """Check a message with gemma.check_moderation and ban the user if it returns 'true'."""
+    if not username or is_admin(username):
+        return False
+
+    result = gemma.check_moderation(message)
+    if str(result).strip().lower() == "true":
+        label, delta = BAN_DURATIONS.get(duration_key, BAN_DURATIONS["24h"])
+        expires_at = (datetime.now() + delta).isoformat() if delta else None
+        dev = user_devices.get(username, {
+            "ip": request.remote_addr,
+            "device_id": get_device_id(),
+        })
+
+        banned_users[username] = {
+            "ip": dev.get("ip"),
+            "device_id": dev.get("device_id"),
+            "expires_at": expires_at,
+            "label": label,
+            "reason": "Auto-banned: Offensive content",
+        }
+        add_notification(
+            username,
+            f"You were banned ({label})",
+            "Reason: Auto-banned: Offensive content",
+            thread_id=None,
+        )
+        save_data()
+        return True
+
+    return False
+    
 
 
 @app.route("/mod/ban", methods=["POST"])

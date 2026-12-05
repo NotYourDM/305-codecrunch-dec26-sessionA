@@ -8,6 +8,6 @@ def log(data : str, filename : str = "log", filetype : str = "txt") -> None:
         counter += 1
         path = parent / f"{filename}{counter}.{filetype}"
     
-    print("Logging to: "+path)
+    print("Logging to: "+str(path))
     with open(path, 'w') as file:
         file.write(data)

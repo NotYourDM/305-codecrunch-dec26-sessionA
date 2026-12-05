@@ -1,23 +1,22 @@
-<h1 align="center">🚀 Hackathon Starter Project</h1>
-<h3 align="center"><em>Your complete template for a winning hackathon submission — by Hack University</em></h3>
+<h1 align="center">305 Codefest 'Build With Gemma' Project</h1>
+<h3 align="center"><em> Chat forum implementation by Daniel and Julio </em></h3>
 
 ---
 
-## 👋 New to hackathons? Start here
+## Project Description
+
+
+
 
 Welcome! This template gives you **everything judges expect in a submission**, already organized. You just fill in the blanks.
 
 **Quick Start (5 minutes):**
 
-1. **Click the green "Use this template" button** (top right) → "Create a new repository" — or fork/clone this repo.
-2. **Make your repository public** so judges can see it.
-3. Replace the placeholder text in this README with your project info.
-4. Put your code in the repo and fill in the 4 guides below as you go.
-5. Submit your repo link on Devpost before the deadline. Done! ✅
+
 
 ---
 
-## 🗺 Repository Map
+## Repository Details
 
 ```
 starter-hackathon-project/
@@ -62,31 +61,19 @@ starter-hackathon-project/
 
 ---
 
-# 💡 Inspiration (the story)
+# 💡 Inspiration
 
-**🧠 Why judges care:** they fund/reward problems they BELIEVE. A story makes your problem real; a generic statement makes it forgettable.
+As we developed the project, we wanted something accessible: a way for people to interact both with each other and with Gemma. We were inspired by Grok and its account in twitter, and thought it could be fun to be able to ping Gemma and have it respond.
 
-**✍️ How to write it:** start with a moment, not a market. Sentence starters:
-
-- "It started when one of us…"
-- "We asked 10 friends and 8 of them said…"
-- "The night before finals, we realized…"
-
-**Example:** *"It started when Maria spent 3 hours making flashcards the night before her bio final — and fell asleep before she could study them. We asked around: every single classmate had done the same thing. Studying tools shouldn't take longer than studying."*
-
-🛠 *Need a stat to back it up?* Search https://statista.com or Google Scholar — one number is plenty.
+Eventually, we were confronted with the realization that moderation takes a non-insignificant amount of time. It is genuinely enduring and often thankless work, and it is almost impossible for a moderator to moderate for all the time in even a single day.
 
 ---
 
 # ⚡ What It Does
 
-**🧠 Why judges care:** if they can't repeat what your app does in one sentence, you lose them.
+In this forum, Gemma, as well as other users, can make, reply to, and moderate messages.
 
-**✍️ How to write it:** describe the user's journey in 3 beats — **they bring X → your app does Y → they walk away with Z.** No tech words allowed yet (no "API", no "model", no "database").
-
-**Example:** *"Drop in your messy lecture notes. Cramless reads them, finds what's actually testable, and hands you back a ready-to-study flashcard deck — in under 10 seconds."*
-
-✨ Bonus: add a screenshot or GIF right here. A picture of the product working is worth 500 words of description (record one fast with https://gifcap.dev).
+Establish a username and make a post. Users can reply to each others' posts. Gemma will automatically review messages for offensive content and the like, and will impose a ban for a specific duration.
 
 ---
 
@@ -96,17 +83,19 @@ starter-hackathon-project/
 
 **✍️ How to write it:** don't just list logos — say one sentence about WHAT each piece does for you.
 
-- **Frontend:** React — *"the deck editor and review screen"*
-- **Backend:** Node.js + Express — *"handles uploads and talks to the AI"*
-- **AI / APIs:** OpenAI API — *"extracts key concepts from raw notes"*
-- **Database:** Firestore — *"saves decks per user"*
-- **Design / Team tools:** Figma, GitHub Projects
-
-✨ Bonus points: a tiny architecture diagram (draw it free at https://excalidraw.com) showing how the pieces talk to each other.
+- **Frontend:** HTML — *forum board, notification system, and moderation tools*
+- **Backend:** Python (kagglehub and pytorch) — *delivers messages to and from Gemma*
+- **AI / APIs:** Kagglehub — *used to interact with Gemma*
+- **Database:** local — **
+- **Design / Team tools:** Visual Studio Code, GitHub Projects, and a nonzero number of folded paper hats.
 
 ---
 
 # 🧗 Challenges We Ran Into
+
+- Maintaining the forum running
+
+- Gemma itself is not perfect. It often misjudged a message's intent or gave the opposite judgement. It took over 30 test messages, adjusting the pseudo-"system" prompt, to get Gemma on the right track, giving us better judgements, shorter reasonings, and less misinterpretations of user intention.
 
 **🧠 Why judges care:** this is the most HUMAN section. Struggle + fix = a team that can actually ship.
 
@@ -159,8 +148,8 @@ starter-hackathon-project/
 
 | Name | Role | Owned | Find them |
 |------|------|-------|-----------|
-| Maria P. | Frontend | Deck editor UI | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
-| Dev K. | Backend / AI | Prompt pipeline | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
+| Julio | Frontend | Forum UI and functionality | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
+| Daniel | Backend / AI | Prompt pipeline | [GitHub](https://github.com/NotYourDM) · [LinkedIn](https://linkedin.com/) |
 
 ---
 

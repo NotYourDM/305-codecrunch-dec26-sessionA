@@ -1,11 +1,11 @@
 import gemma.gemma as gemma
 import ideas
-import log
+import gemma.log as log
 
 
 def main() -> int:
     gemma.run()
-    output : str = gemma.ask_gemma(input("Gemma prompt: "))
+    output : str = gemma.check_moderation(input("Gemma prompt: "))
     log.log(output, "log", "txt")
     return 0
 
