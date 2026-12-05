@@ -1,0 +1,47 @@
+START PYTHON FILE
+
+Create a new python file in your IDE (recommended Visual Studio Code).
+Name the file something like "mylocalforum.py" or whatever you want it to be.
+
+Input the code once you get all that running.
+
+Edit the parts below that are (LIKETHIS) before inputting into command prompt.
+
+GET FLASK RUNNING FOR SERVER STARTUP FOR YOUR OWN HOME-FORUM (Dumblogs)
+
+Steps to start your own local server to run the program:
+
+You’ve already created the virtual environment and installed Flask. Here are the remaining steps for access from another device on the same Wi-Fi.
+
+In Command Prompt, go to the folder containing serverapp.py:
+
+
+
+cd /d C:\Users\(YOURUSERNAME)
+
+
+
+Find this computer’s Wi-Fi IPv4 address:
+
+
+
+ipconfig
+
+
+
+Under Wireless LAN adapter Wi-Fi, note the IPv4 Address (for example, 192.168.1.25).
+
+Start Flask, replacing the example IP with the address you found:
+
+
+
+(YOURPYTHONFILE)\.venv\Scripts\python.exe -m flask --app (YOURPYTHONPROGRAMNAME) run --host=192.168.1.25 --port=5000 --no-debugger --no-reload
+
+
+
+Leave this Command Prompt window open. If Windows asks about firewall access, allow it for Private networks only.
+
+On the other computer, while it’s connected to the same Wi-Fi, open http://192.168.1.25:5000—again, use your actual IPv4 address.
+
+This is for your local Wi-Fi, not access from outside your home network. Don’t configure router port forwarding. To stop the server, press Ctrl+C in Command Prompt.
+
