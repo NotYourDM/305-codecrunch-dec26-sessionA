@@ -1,49 +1,24 @@
 <h1 align="center">305 Codefest 'Build With Gemma' Project</h1>
 <h3 align="center"><em> Chat forum implementation by Daniel and Julio </em></h3>
 
----
-
-## Project Description
-
-
-
-
-Welcome! This template gives you **everything judges expect in a submission**, already organized. You just fill in the blanks.
-
-**Quick Start (5 minutes):**
-
 
 
 ---
 
 ## Repository Details
 
-```
-starter-hackathon-project/
-├── README.md            ← your project's front page (this file — fill it in!)
-├── devpost/             ← 🏆 how to submit on Devpost + write-up template
-├── prototype/           ← ⚙️ how to document setup so judges can run your code
-├── presentation/        ← 🎤 8-slide pitch structure + speaking guide
-└── demo-video/          ← 🎬 2-minute video script + recording playbook
-```
+
 
 **Your submission needs 5 things** — each one has a full guide:
 
 | # | Component | Guide | What's inside |
 |---|-----------|-------|---------------|
-| 1 | Project code + README | You are here 📍 | Fill-in template below |
+| 1 | Project code + README |...|
 | 2 | Devpost write-up | [devpost/README.md](devpost/README.md) | Step-by-step submission + copy-paste write-up template |
 | 3 | Working prototype | [prototype/README.md](prototype/README.md) | Setup docs, .env safety, judge-proof fallbacks |
-| 4 | Presentation | [presentation/README.md](presentation/README.md) | 8-slide structure, timing, Q&A prep, demo insurance |
-| 5 | Demo video (2–3 min) | [demo-video/README.md](demo-video/README.md) | Timestamped script, recording & upload checklist |
+| 4 | Presentation | [[presentation/README.md](presentation/README.md)](https://docs.google.com/presentation/d/1KWt-1k0xNHUt-_SNT4_2u8cMcmVvEH9VQpmqebWfPAI/edit?usp=sharing) | 8-slide structure, timing, Q&A prep, demo insurance |
+| 5 | Demo video (2–3 min) | [[demo-video/README.md](demo-video/README.md)](https://youtu.be/SMYwJSVSA4s?si=MQh8RjlUsfY_mae8) | Timestamped script, recording & upload checklist |
 
-> 💡 **Tip:** A simple, working, well-explained project beats a complex, broken one. Clarity over complexity — always.
-
----
-
-<h1 align="center">✨ Your Project Starts Here ✨</h1>
-
-> **How to use this template:** every section below has a 🧠 *why judges care*, a ✍️ *how to write it* (with sentence starters you can steal), and a real example. Delete the helper text once you've written yours — what's left IS your project README.
 
 ---
 
@@ -108,17 +83,9 @@ Finally, we would like some way to attach files or links to files, and be able t
 
 ---
 
-# 👥 Team Members
-
-**🧠 Why judges care:** they want to know who did what — and so do future recruiters reading your repo.
-
-**✍️ How to write it:** name, role, one thing they owned, link. Make each person findable!
-
-**Example:**
-
 | Name | Role | Owned | Find them |
 |------|------|-------|-----------|
-| Julio | Frontend | Forum UI and functionality | [GitHub](https://github.com/JACRgit90485) · [LinkedIn](https://linkedin.com/juliocardero) |
+| Julio | Frontend / Server | Forum UI and functionality | [GitHub](https://github.com/JACRgit90485) · [LinkedIn](https://linkedin.com/juliocardero) |
 | Daniel | Backend / AI | Prompt pipeline | [GitHub](https://github.com/NotYourDM) · [LinkedIn](https://linkedin.com/daniel-mullane-671690454) |
 
 ---
