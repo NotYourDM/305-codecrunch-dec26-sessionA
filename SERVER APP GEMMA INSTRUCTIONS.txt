@@ -1,0 +1,130 @@
+======================================================================
+DUMBLOGS - LOCAL HOME FORUM SETUP GUIDE (WINDOWS)
+======================================================================
+
+BEFORE YOU START
+----------------
+1. Make sure Python 3 is installed on your PC:
+   https://www.python.org/downloads/
+   (During installation, check the box that says "Add python.exe to PATH".)
+2. Download the project from GitHub (Click "Code" -> "Download ZIP")
+   and extract the folder somewhere easy to find (for example, Desktop
+   or Documents).
+
+Note: Replace any text in (PARENTHESES) below with your own info before
+running the commands. Use Windows PowerShell for all steps below.
+
+
+----------------------------------------------------------------------
+STEP 1: INSTALL OLLAMA & DOWNLOAD GEMMA 4
+----------------------------------------------------------------------
+1. Open Windows PowerShell (Press the Windows key, type "PowerShell",
+   and open Windows PowerShell).
+
+2. Install Ollama by running this command:
+
+   irm https://ollama.com/install.ps1 | iex
+
+   (If PowerShell blocks the script, download and run the Windows
+   installer directly from https://ollama.com/download instead.)
+
+3. Close PowerShell, open a NEW PowerShell window, and verify Ollama
+   is installed:
+
+   ollama --version
+
+4. Download the Gemma 4 model:
+
+   ollama pull gemma4
+
+   (Optional: If your computer has limited RAM or runs slowly, you can
+   use a smaller model like "ollama pull gemma3:1b" instead—just make
+   sure to update OLLAMA_MODEL in the Python file to match.)
+
+5. Confirm the model is downloaded and check its exact name:
+
+   ollama list
+
+6. Make sure Ollama is running in the background (look for the llama
+   icon in your bottom-right taskbar, or open http://127.0.0.1:11434
+   in your browser—it should say "Ollama is running").
+
+
+----------------------------------------------------------------------
+STEP 2: CONFIGURE THE PYTHON FILE (OPTIONAL)
+----------------------------------------------------------------------
+Open the extracted project folder in an IDE (Visual Studio Code is
+recommended) and open "serverappgemma.py".
+
+Before running, you can edit these lines near the top of the file:
+- OLLAMA_MODEL        : Make sure this matches the exact model name
+                        shown by "ollama list" (default: "gemma4").
+- ADMIN_WHITELIST     : Add the username(s) you want to have Admin access.
+- MODERATOR_WHITELIST : Add any starter Moderator usernames.
+- app.secret_key      : Change this to any random string of characters.
+
+Save the file when finished.
+
+
+----------------------------------------------------------------------
+STEP 3: SET UP THE VIRTUAL ENVIRONMENT & INSTALL FLASK
+----------------------------------------------------------------------
+In Windows PowerShell, navigate to the folder containing
+"serverappgemma.py":
+
+   Set-Location "C:\Users\(YOURUSERNAME)\(PATH_TO_FORUM_FOLDER)"
+
+   (Example: Set-Location "C:\Users\Alex\Downloads\dumblogs")
+
+Create a virtual environment (you only need to do this once):
+
+   python -m venv .venv
+
+Install Flask inside the virtual environment:
+
+   .\.venv\Scripts\python.exe -m pip install flask
+
+
+----------------------------------------------------------------------
+STEP 4: FIND YOUR COMPUTER'S LOCAL WI-FI IP ADDRESS
+----------------------------------------------------------------------
+In the same PowerShell window, run:
+
+   ipconfig
+
+Scroll to "Wireless LAN adapter Wi-Fi" and write down the "IPv4 Address"
+(for example: 192.168.1.25). You will need this to connect from other
+devices on the same Wi-Fi.
+
+
+----------------------------------------------------------------------
+STEP 5: START THE LOCAL FORUM SERVER
+----------------------------------------------------------------------
+Make sure you are still inside the folder containing "serverappgemma.py"
+in PowerShell, then run:
+
+   .\.venv\Scripts\python.exe -m flask --app serverappgemma run --host=0.0.0.0 --port=5000 --no-debugger --no-reload
+
+- Leave this PowerShell window open while the forum is running.
+- Keep "--host=0.0.0.0" exactly as written (do NOT replace 0.0.0.0 with
+  your IPv4 address).
+- If Windows Firewall pops up, allow access for "Private networks" only.
+
+
+----------------------------------------------------------------------
+STEP 6: ACCESS YOUR FORUM
+----------------------------------------------------------------------
+- On the host computer:
+  Open a browser and go to:  http://127.0.0.1:5000
+
+- On other computers or phones (connected to the SAME Wi-Fi):
+  Open a browser and go to:  http://(YOUR_IPV4_ADDRESS):5000
+  (Example: http://192.168.1.25:5000)
+
+Notes:
+- This setup is for your local Wi-Fi network only, not external internet
+  access. Do not enable router port forwarding.
+- To stop the server safely and save all data, press Ctrl + C in the
+  PowerShell window.
+- Next time you want to start the server, you only need to repeat
+  Step 5 (after using Set-Location to enter your project folder).
